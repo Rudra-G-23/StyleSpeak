@@ -220,3 +220,17 @@ __marimo__/
 # StyleSpeak generated dataset artifacts (regenerable via scripts/download_dataset.py).
 # The whole data/ tree is generated; download_dataset.py recreates the directories.
 /data/
+
+# TrajWeave opt-in marker
+.trajweave/
+
+# Frontend dependencies and generated artifacts
+/frontend/node_modules/
+/frontend/.vite/
+/frontend/coverage/
+*.tsbuildinfo
+
+# Environment-specific configuration
+.env.*
+!.env.example
+!.env.*.example

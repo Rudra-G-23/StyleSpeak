@@ -71,6 +71,18 @@ Features: product grid with local images, search by name, category / brand /
 promotional-price filters, "only discounted" toggle, sorting, pagination, and an
 Add-to-Cart flow with a cart summary in the sidebar (Streamlit session state).
 
+## Run the voice shopping demo
+
+The interview demo reads the 200-product sample at `data/demo/catalog.json` and its local images:
+
+```bash
+python3 demo/server.py
+```
+
+Open `http://localhost:8502`. Try "I want a black dress under $100", "show cheaper ones", or "show me men's T-shirts under $50". A request such as "find a coat under 100" demonstrates the currency clarification flow. The microphone uses the browser's speech recognition, and the Listen button uses browser speech synthesis. Text input works when microphone recognition is unavailable. Voice recognition support and whether audio is processed locally depend on the browser. The shopping bag is a local demo with no checkout.
+
+Use `python3 demo/server.py --port 8503` if port 8502 is occupied. The `data/` directory is Git ignored, so copy `data/demo/` into a fresh checkout before running this demo there.
+
 ## Development
 
 ```bash

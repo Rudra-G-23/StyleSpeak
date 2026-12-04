@@ -167,46 +167,45 @@ if df.empty:
 # Sidebar - filters
 # --------------------------------------------------------------------------- #
 st.sidebar.title("Filters")
-query = st.sidebar.text_input("Search by product name", key="f_query", on_change=reset_page)
-selected_categories = st.sidebar.multiselect(
-    "Category", options=category_options(df), key="f_categories", on_change=reset_page
-)
-selected_brands = st.sidebar.multiselect(
-    "Brand", options=brand_options(df), key="f_brands", on_change=reset_page
-)
-
-low, high = price_bounds(df)
-price_range = (low, high)
-if high > low:
-    price_range = st.sidebar.slider(
-        "Promotional price (EUR)",
-        min_value=float(low),
-        max_value=float(high),
-        value=(float(low), float(high)),
-        key="f_price",
-        on_change=reset_page,
+with st.sidebar.form("filters"):
+    query = st.text_input("Search by product name", key="f_query")
+    selected_categories = st.multiselect(
+        "Category", options=category_options(df), key="f_categories"
     )
-else:
-    st.sidebar.caption(f"All products priced at {euro(low)}")
+    selected_brands = st.multiselect("Brand", options=brand_options(df), key="f_brands")
 
-only_discounted = st.sidebar.checkbox("Only discounted", key="f_discounted", on_change=reset_page)
+    low, high = price_bounds(df)
+    price_range = (low, high)
+    if high > low:
+        price_range = st.slider(
+            "Promotional price (EUR)",
+            min_value=float(low),
+            max_value=float(high),
+            value=(float(low), float(high)),
+            key="f_price",
+        )
+    else:
+        st.caption(f"All products priced at {euro(low)}")
 
-sort_by = st.sidebar.selectbox("Sort by", SORT_OPTIONS, key="f_sort", on_change=reset_page)
-page_size = st.sidebar.selectbox(
-    "Products per page", PAGE_SIZE_CHOICES, index=1, key="f_page_size", on_change=reset_page
-)
+    only_discounted = st.checkbox("Only discounted", key="f_discounted")
+    sort_by = st.selectbox("Sort by", SORT_OPTIONS, key="f_sort")
+    page_size = st.selectbox("Products per page", PAGE_SIZE_CHOICES, index=1, key="f_page_size")
+    apply_filters = st.form_submit_button("Apply filters", type="primary", width="stretch")
+
+if apply_filters:
+    reset_page()
 
 
 # --------------------------------------------------------------------------- #
-# Sidebar - cart
+# Main - catalog grid
 # --------------------------------------------------------------------------- #
+st.title("StyleSpeak Catalog")
+
 cart = st.session_state.cart
 cart_products = lookup_products(df, cart.keys())
 lines = cart_line_items(cart, cart_products)
 
-with st.sidebar:
-    st.divider()
-    st.title(f"Cart ({cart_item_count(cart)})")
+with st.expander(f"Cart ({cart_item_count(cart)})"):
     if not lines:
         st.caption("Your cart is empty. Add products from the catalog.")
     else:
@@ -230,11 +229,6 @@ with st.sidebar:
         st.subheader(f"Subtotal: {euro(cart_subtotal(cart, cart_products))}")
         st.button("Clear cart", on_click=on_clear, type="secondary")
 
-
-# --------------------------------------------------------------------------- #
-# Main - catalog grid
-# --------------------------------------------------------------------------- #
-st.title("StyleSpeak Catalog")
 
 filtered = filter_products(
     df,
@@ -272,7 +266,7 @@ def render_pagination(key_prefix: str) -> None:
         disabled=current_page <= 1,
         on_click=_goto_page,
         args=(current_page - 1,),
-        use_container_width=True,
+        width="stretch",
     )
     next_col.button(
         "Next",
@@ -280,7 +274,7 @@ def render_pagination(key_prefix: str) -> None:
         disabled=current_page >= total_pages,
         on_click=_goto_page,
         args=(current_page + 1,),
-        use_container_width=True,
+        width="stretch",
     )
     mid_col.markdown(
         f"<div style='text-align:center;padding-top:0.4rem'>"
@@ -296,7 +290,7 @@ for row_start in range(0, len(records), GRID_COLUMNS):
     cols = st.columns(GRID_COLUMNS)
     for col, product in zip(cols, records[row_start : row_start + GRID_COLUMNS], strict=False):
         with col, st.container(border=True):
-            st.image(image_src(product["image_path"]), use_container_width=True)
+            st.image(image_src(product["image_path"]), width="stretch")
             st.markdown(f"**{product['name'] or 'Unnamed product'}**")
             st.caption(f"{product['brand'] or 'Unknown brand'}  -  {product['category']}")
 
@@ -330,7 +324,7 @@ for row_start in range(0, len(records), GRID_COLUMNS):
                 key=f"add_{product['sku']}",
                 on_click=on_add,
                 args=(product["sku"], product["name"] or product["sku"]),
-                use_container_width=True,
+                width="stretch",
             )
 
 st.divider()
