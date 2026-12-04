@@ -31,7 +31,7 @@
         <form class="filter-form" id="filter-form" hidden>
           <label>Category<select id="filter-category"><option value="">All categories</option><option value="Women Dresses">Dresses</option><option value="Shirts">Shirts</option><option value="Men T-Shirts & Polos">T-shirts & polos</option><option value="Jackets">Jackets</option><option value="Jeans">Jeans</option><option value="Coats">Coats</option><option value="Sportswear">Sportswear</option><option value="Streetwear">Streetwear</option></select></label>
           <label>Color<select id="filter-color"><option value="">Any color</option></select></label>
-          <label>Max price (USD)<input id="filter-budget" type="number" min="1" step="1" placeholder="Any price"></label>
+          <fieldset class="price-range"><legend>Price range (USD)</legend><label>Min<input id="filter-min-price" type="number" min="0" step="1" placeholder="0"></label><span aria-hidden="true">to</span><label>Max<input id="filter-budget" type="number" min="1" step="1" placeholder="Any"></label></fieldset>
           <button type="submit">Apply filters</button><button type="button" id="clear-filters">Clear</button>
         </form>
       </div>

@@ -12,6 +12,7 @@ const chatMessages = document.querySelector('#chat-messages');
 const filterCategory = document.querySelector('#filter-category');
 const filterColor = document.querySelector('#filter-color');
 const filterBudget = document.querySelector('#filter-budget');
+const filterMinPrice = document.querySelector('#filter-min-price');
 let conversation = {};
 let visibleProducts = [];
 const productsBySku = new Map();
@@ -59,6 +60,7 @@ function syncFilters(state = {}) {
   filterCategory.value = state.category || '';
   filterColor.value = state.color || '';
   filterBudget.value = state.currency === 'USD' && state.budget != null ? state.budget : '';
+  filterMinPrice.value = state.min_price ?? '';
   document.querySelectorAll('[data-category]').forEach(button => {
     button.classList.toggle('active', button.dataset.category === state.category);
   });
@@ -135,8 +137,9 @@ document.querySelector('#filter-form').addEventListener('submit', event => {
   const parts = ['Show me'];
   if (filterColor.value) parts.push(filterColor.value);
   parts.push(filterCategory.value ? category : 'items');
+  if (filterMinPrice.value) parts.push(`minimum price $${filterMinPrice.value}`);
   if (filterBudget.value) parts.push(`under $${filterBudget.value}`);
-  if (!filterCategory.value && !filterColor.value && !filterBudget.value) {
+  if (!filterCategory.value && !filterColor.value && !filterBudget.value && !filterMinPrice.value) {
     showFeatured();
     return;
   }

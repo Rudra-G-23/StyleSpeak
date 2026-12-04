@@ -87,6 +87,9 @@ def extract(text: str) -> dict:
     if price:
         found["budget"] = float(price.group(2))
         found["currency"] = currency_of(price.group(1) or lower[price.end() : price.end() + 12])
+    minimum = re.search(r"(?:minimum price|over|above|at least)\s*\$?\s*(\d+(?:\.\d{1,2})?)", lower)
+    if minimum:
+        found["min_price"] = float(minimum.group(1))
     elif re.search(r"\b(?:dollars?|usd|euros?|eur)\b|[$€]", lower):
         found["currency"] = currency_of(lower)
     count = re.search(r"\b(?:top|show)\s*(5|10)\b", lower)
@@ -122,6 +125,8 @@ def search(state: dict) -> list[dict]:
             field = "price_usd" if state["currency"] == "USD" else "promotional_price"
             if float(product[field]) >= float(state["budget"]):
                 continue
+        if state.get("min_price") is not None and float(product["price_usd"]) < float(state["min_price"]):
+            continue
         matches.append(product)
     field = "price_usd" if state.get("currency") == "USD" else "promotional_price"
     if state.get("sort") == "cheapest":
