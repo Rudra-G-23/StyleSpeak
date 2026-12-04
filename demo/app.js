@@ -13,6 +13,8 @@ const filterCategory = document.querySelector('#filter-category');
 const filterColor = document.querySelector('#filter-color');
 const filterBudget = document.querySelector('#filter-budget');
 const filterMinPrice = document.querySelector('#filter-min-price');
+const minRange = document.querySelector('#filter-min-range');
+const maxRange = document.querySelector('#filter-max-range');
 let conversation = {};
 let visibleProducts = [];
 const productsBySku = new Map();
@@ -167,6 +169,40 @@ document.querySelector('#clear-filters').addEventListener('click', () => {
   closeFilters();
 });
 
+function syncPriceRange(changed) {
+  let minimum = Number(minRange.value);
+  let maximum = Number(maxRange.value);
+  if (minimum > maximum) {
+    if (changed === minRange) maximum = minimum;
+    else minimum = maximum;
+    minRange.value = minimum;
+    maxRange.value = maximum;
+  }
+  filterMinPrice.value = minimum || '';
+  filterBudget.value = maximum === Number(maxRange.max) ? '' : maximum;
+  document.querySelector('#price-min-label').textContent = formatPrice(minimum);
+  document.querySelector('#price-max-label').textContent = formatPrice(maximum);
+  const range = Number(maxRange.max) - Number(minRange.min);
+  const left = ((minimum - Number(minRange.min)) / range) * 100;
+  const right = ((maximum - Number(minRange.min)) / range) * 100;
+  const fill = document.querySelector('#price-slider-fill');
+  fill.style.left = `${left}%`;
+  fill.style.width = `${right - left}%`;
+  document.querySelector('#filter-min-range').style.zIndex = changed === minRange ? '3' : '2';
+}
+
+minRange.addEventListener('input', () => syncPriceRange(minRange));
+maxRange.addEventListener('input', () => syncPriceRange(maxRange));
+filterMinPrice.addEventListener('input', () => {
+  minRange.value = Math.min(Number(filterMinPrice.value || minRange.min), Number(maxRange.value));
+  syncPriceRange(minRange);
+});
+filterBudget.addEventListener('input', () => {
+  maxRange.value = Math.max(Number(filterBudget.value || maxRange.max), Number(minRange.value));
+  syncPriceRange(maxRange);
+});
+syncPriceRange(maxRange);
+
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (Recognition) {
   const recognition = new Recognition();
@@ -222,7 +258,6 @@ document.querySelector('#speak-button').addEventListener('click', speakReply);
 function saveBag() {
   localStorage.setItem('stylespeak-demo-bag', JSON.stringify(bag));
   document.querySelector('#bag-count').textContent = Object.values(bag).reduce((a, b) => a + b.quantity, 0);
-  document.querySelector('#bag-header-total').textContent = formatPrice(Object.values(bag).reduce((sum, item) => sum + item.product.price_usd * item.quantity, 0));
   renderBag();
 }
 

@@ -31,14 +31,14 @@
         <form class="filter-form" id="filter-form" hidden>
           <label>Category<select id="filter-category"><option value="">All categories</option><option value="Women Dresses">Dresses</option><option value="Shirts">Shirts</option><option value="Men T-Shirts & Polos">T-shirts & polos</option><option value="Jackets">Jackets</option><option value="Jeans">Jeans</option><option value="Coats">Coats</option><option value="Sportswear">Sportswear</option><option value="Streetwear">Streetwear</option></select></label>
           <label>Color<select id="filter-color"><option value="">Any color</option></select></label>
-          <fieldset class="price-range"><legend>Price range (USD)</legend><label>Min<input id="filter-min-price" type="number" min="0" step="1" placeholder="0"></label><span aria-hidden="true">to</span><label>Max<input id="filter-budget" type="number" min="1" step="1" placeholder="Any"></label></fieldset>
+          <fieldset class="price-range"><legend>Price range (USD)</legend><div class="price-slider" id="price-slider"><div class="price-slider-track"></div><div class="price-slider-fill" id="price-slider-fill"></div><input id="filter-min-range" type="range" min="0" max="1000" value="0" aria-label="Minimum price"><input id="filter-max-range" type="range" min="0" max="1000" value="1000" aria-label="Maximum price"><span class="price-bubble" id="price-min-label">$0</span><span class="price-bubble" id="price-max-label">$1,000</span></div><div class="price-number-fields"><label>Min<input id="filter-min-price" type="number" min="0" step="1" placeholder="0"></label><span aria-hidden="true">to</span><label>Max<input id="filter-budget" type="number" min="1" step="1" placeholder="Any"></label></div></fieldset>
           <button type="submit">Apply filters</button><button type="button" id="clear-filters">Clear</button>
         </form>
       </div>
       <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><span>Filter</span></button>
       <div class="header-actions">
         <button class="guide-link" id="guide-link" type="button" aria-label="Open shopping guide"><span class="guide-full">How it works</span><span class="guide-short">Guide</span></button>
-        <button class="bag-button" id="bag-button" type="button" aria-label="Open shopping bag" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-label">My bag</span><span id="bag-count">0</span><span id="bag-header-total" class="bag-header-total">$0.00</span></button>
+        <button class="bag-button" id="bag-button" type="button" aria-label="Open shopping bag" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-label">My bag</span><span id="bag-count">0</span></button>
       </div>
     </div>
   </header>
